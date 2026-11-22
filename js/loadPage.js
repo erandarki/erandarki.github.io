@@ -1,8 +1,6 @@
-let snippetLenis = null;
-
 // Show html snippet section
 function showSnippetSection(name) {
-  mainLenis.stop(); // Stop main page scroll
+  mainLenis.stop(); // Stop the main background page from scrolling
   if (name === 'cv') {
     $('.projects-nav').addClass('d-none');
   }
@@ -15,20 +13,10 @@ function showSnippetSection(name) {
   });
   $('.html-snippet').scrollTop(0);
 
-  // Initialize a separate Lenis instance for the snippet container element
-  const snippetEl = document.querySelector('.html-snippet');
-  snippetLenis = new Lenis({
-    wrapper: snippetEl,
-    content: snippetEl.querySelector('.container.target') || snippetEl,
-    smoothWheel: true,
-    syncTouch: true
-  });
-
-  function snippetRaf(time) {
-    snippetLenis?.raf(time);
-    requestAnimationFrame(snippetRaf);
-  }
-  requestAnimationFrame(snippetRaf);
+  // Stop wheel events inside snippet from leaking to Lenis
+  document.querySelector('.html-snippet').addEventListener('wheel', (e) => {
+    e.stopPropagation();
+  }, { passive: true });
 }
 
 // Adjust padding on scroll
@@ -43,17 +31,11 @@ $('.html-snippet').scroll(function() {
 
 // Close html-snippet section
 $('.close-html-snippet').click(function() {
-  // Destroy snippet Lenis instance when closing
-  if (snippetLenis) {
-    snippetLenis.destroy();
-    snippetLenis = null;
-  }
-  
   $('.html-snippet').removeClass('fadeIn');
   $('.html-snippet').addClass('fadeOut').on('animationend webkitAnimationEnd oAnimationEnd', function() {
     $('.html-snippet').addClass('d-none');
   });
-  mainLenis.start(); // Restart main page scroll
+  mainLenis.start(); // Restart the main page scroll
 });
 
 // Esc key triggers a click event
@@ -67,20 +49,30 @@ $(document).on('keydown', function(event) {
 const targetEl = document.querySelector('.target');
 
 function loadSnippet(name) {
-  fetch(`../html-snippets/${name}.html`)
+  fetch(`html-snippets/${name}.html`)
   .then(res => {
-    if (res.ok) {
-      return res.text();
+    if (!res.ok) {
+      throw new Error(`Failed to load snippet: ${res.status}`);
     }
+    return res.text();
   })
   .then(htmlSnippet => {
     targetEl.innerHTML = htmlSnippet;
+    
+    // Reset scroll of the snippet container explicitly
+    $('.html-snippet').scrollTop(0);
+
     $('.carousel').carousel(); // Initialize Bootstrap carousel
     animateCountUp(); // Trigger count up animation
+    
     if (name === 'design-system') {
       sliderImgCompare();
     }
+  })
+  .catch(error => {
+    console.error("Error loading snippet:", error);
   });
+  
   showSnippetSection(name);
 }
 
