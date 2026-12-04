@@ -35,6 +35,7 @@
   <script src="js/loadPage.js" defer></script>
   <script src="js/sliderImgCompare.js" defer></script>
   <script src="js/countUp.js" defer></script>
+  <script src="js/lottie.min.js"></script>
 </head>
 
 <body class="bg-dark">
@@ -109,9 +110,21 @@
             </span>
           </p>
         </div>
-        <div class="col-md-8 text-center">
-          <img src="img/animation.gif" class="wow fadeInUp img-fluid" data-wow-delay="1.4s" alt="" style="border-radius:100%">
+        <div class="col-md-8 d-flex justify-content-center align-items-center">
+           <div id="introAnimation" class="wow fadeInUp img-fluid" data-wow-delay="1.4s" style="width: 530px; height: 530px;"></div>
         </div>
+        <script>
+          const animation = lottie.loadAnimation({
+            container: document.getElementById('introAnimation'),
+            renderer: 'svg',
+            loop: true,
+            autoplay: false,
+            path: 'img/animation.json'
+          });
+          setTimeout(() => {
+            animation.play();
+          }, 2000); // Starts playing after 2 seconds
+        </script>
       </div>
       <div class="scroll-down">
         <div class="txt"><strong>SCROLL</strong></div>
