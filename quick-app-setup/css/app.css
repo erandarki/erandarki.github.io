@@ -1,0 +1,226 @@
+:root {
+  --bg-custom: light-dark(#000850, #000320);
+  --bg-light: #ecf2f5;
+  
+  body {
+    background-color: var(--bg-custom);
+  }
+  main {
+    background-color: light-dark(#fff, rgba(255, 255, 255, 0.03));
+    border-color: light-dark(transparent, var(--bs-border-subtle));
+  }
+
+  --app-sidebar-width: 13.125rem;
+  --app-sidebar-rail: 3.3rem;
+}
+
+.bg-custom {
+  background-color: var(--bg-custom);
+}
+
+.bg-custom-light {
+  background-color: var(--bg-light);
+}
+
+header .avatar {
+  background-color: var(--bg-custom);
+  color: #fff;
+  cursor: default;
+}
+
+.notifications-icon-badge{
+  font-size: 10px;
+  top: .6rem; 
+  inset-inline-start: 70%;
+  min-height: 1rem;
+  padding: 0 3.6px;
+}
+
+.bg-inherit {
+  background-color: inherit;
+}
+
+.tooltip {
+  --bs-tooltip-bg: #000530;
+}
+/* Removee the "tip" (the small arrow or triangle) */
+.tooltip-arrow {
+  display: none !important; 
+}
+
+.table>:not(caption)>*>* {
+  background-color: inherit;
+}
+
+/* Table */
+* {
+  scrollbar-width: thin !important;
+  scrollbar-color: color-mix(in srgb, light-dark(var(--bg-light), white) 100%, transparent) transparent; /* thumb color | track color */
+}
+
+.table {
+  --bs-table-border-color: var(--bs-border-subtle);
+}
+
+.table thead tr {
+  background-color: light-dark(var(--bg-light), rgba(255, 255, 255, 0.04));
+}
+
+.table thead tr th {
+  color: light-dark(#000850, #fff);
+}
+
+.table>:not(caption)>*>* {
+  padding: 0.6rem;
+}
+
+.table-hover>tbody>tr:hover>* {
+  --bs-table-bg-state: light-dark(rgba(236, 242, 245, 0.6), rgba(255, 255, 255, 0.04));
+}
+
+.table-hover>tbody>tr>.text-end>button {
+  opacity: 0;
+}
+
+.table-hover>tbody>tr:hover button {
+  opacity: 1;
+}
+
+.btn-outline:hover {
+  background-color: var(--bg-light);
+}
+
+/* Sidebar */
+.app-sidebar-slot { 
+  width: var(--app-sidebar-width);
+}
+
+.app-sidebar-slot, .app-sidebar-slot .nav-link:not(.active) {
+  color: color-mix(in srgb, var(--bg-custom) 40%, white);
+}
+
+nav .nav-link {
+  border-radius: 0;
+  padding: .5rem 1rem;
+  gap: 1.1rem;
+}
+
+nav .nav-link:not(.active):hover {
+  color: rgba(255, 255, 255, 1) !important;
+  background-color: rgba(255, 255, 255, 0.1);
+}
+
+/* nav .nav-link:not(.active) {
+  color: #fff;
+  opacity: .6;
+} */
+
+.nav-link.active, .nav-link:active{
+  color: #fff;
+  background-color: rgba(255, 255, 255, 0.2);
+  border: 0;
+  box-shadow: inset 4px 0 0 0 var(--bs-primary-bg);
+}
+
+.is-sidebar-collapsed .app-sidebar-slot { 
+  width: var(--app-sidebar-rail); 
+}
+
+.app-sidebar {
+  width: var(--app-sidebar-width);
+  overflow: hidden;
+  background-color: color-mix(in srgb, var(--bg-custom) 97%, transparent);
+  border-top-right-radius: .4rem;
+}
+
+.is-sidebar-collapsed .app-sidebar { 
+  width: var(--app-sidebar-rail); 
+}
+
+.is-sidebar-collapsed .app-sidebar-slot:has(.app-sidebar:hover) .app-sidebar {
+  width: var(--app-sidebar-width);
+  box-shadow: rgba(0, 0, 0, 0.2) 10px 0px 10px -9px;
+}
+
+.app-sidebar-slot,
+.app-sidebar { 
+  transition: width .2s ease, box-shadow .2s ease;
+}
+
+/* Expanded (default): show collapse icon, hide expand icon */
+.sidebar-toggle:hover {
+  background-color: rgba(255, 255, 255, 0.1);
+  color: #fff;
+}
+
+/* .sidebar-toggle .icon-expand {
+  display: none;
+} */
+
+/* Collapsed: hide collapse icon, show expand icon */
+.is-sidebar-collapsed .sidebar-toggle .icon-collapse {
+  /* display: none; */
+  /* transition: transform .15s ease; */
+  transform: scaleX(-1);
+}
+
+/* .is-sidebar-collapsed .sidebar-toggle .icon-expand {
+  display: inline-flex;
+} */
+
+/* Lottie Icons */
+:root {
+  --lottie-size: 1.2rem; /* equals to 16x16 px for the vector size */
+  --lottie-color: currentColor;
+  --lottie-stroke-width: 1; /* in SVG user units (bell.json is 24x24) */
+}
+
+.lottie-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--lottie-size);
+  height: var(--lottie-size);
+  color: var(--lottie-color);
+}
+
+.lottie-icon svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+/* Target visible paths/shapes, excluding <defs>/<mask>/<clipPath> */
+.lottie-icon svg :is(path, circle, ellipse, rect, polygon):not(mask *, defs *, clipPath *) {
+  stroke-width: var(--lottie-stroke-width);
+  vector-effect: non-scaling-stroke; /* optional: keeps stroke consistent across sizes */
+}
+
+/* Optional: tint strokes/fills when JSON uses hardcoded [0,0,0] */
+.lottie-icon[data-tint="true"] svg :is(path, circle, ellipse, rect, polygon):not(mask *, defs *, clipPath *) {
+  stroke: var(--lottie-color, currentColor) !important;
+  stroke-width: var(--lottie-stroke-width, 1);
+}
+
+/* Create dialog banner: fades the animation into the title (transparent to dark, bottom to top) */
+.dialog-banner-gradient {
+  background-image: linear-gradient(transparent 20%, var(--bg-custom));
+  pointer-events: none;
+}
+
+/* Advanced mode segmented controls (.nav-pills): app.css styles every .nav-link.active for the sidebar, so reset it here */
+.nav-pills .nav-link.active,
+.nav-pills .nav-link:active {
+  color: var(--bs-fg-body);
+  background-color: var(--bs-bg-body);
+  box-shadow: var(--bs-box-shadow-sm);
+}
+
+.form-control {
+  box-shadow: none;
+}
+
+.chip {
+  --bs-rounded-size: var(--bs-radius-pill);
+  border-radius: var(--bs-rounded-size);
+}

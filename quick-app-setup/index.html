@@ -1,0 +1,703 @@
+<!doctype html>
+<!-- Remove data-bs-theme="light" style="color-scheme: light;" to enable auto theme switching based on system preference -->
+<html lang="en" data-bs-theme="light" style="color-scheme: light;">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" type="image/x-icon" href="favicon.svg">
+  <title>Quick App Setup</title>
+
+  <!-- Bootstrap 6 (alpha) + Bootstrap Icons -->
+  <link href="css/bootstrap-6.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link href="css/app.css" rel="stylesheet">
+  <!-- Animation -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>
+
+  <!-- Runs immediately so the saved theme is applied before first paint -->
+  <!-- <script src="theme.js"></script> -->
+  <script src="js/app.js"></script>
+
+  <!-- Include lottie-web -->
+  <script src="js/lottie.min.js"></script>
+  <script src="js/lottie-init.js"></script>
+</head>
+<body>
+
+<div class="d-flex vh-100">
+
+  <!-- ============ Sidebar ============ -->
+  <div class="position-relative d-flex flex-column app-sidebar-slot">
+    <div class="d-flex align-items-center px-2 gap-4 border-0 border-bottom border-white border-opacity-10" style="padding-top: 1.2rem; padding-bottom: 0.5rem;">
+      <button type="button" class="btn-text btn-icon sidebar-toggle rounded-circle d-inline-flex flex-shrink-0" id="sidebarToggle" aria-controls="sidebar" aria-expanded="true" aria-label="Collapse sidebar" data-bs-toggle="tooltip" data-bs-trigger="hover" data-bs-title="Toggle sidebar" data-lottie-trigger="hover">
+        <span class="lottie-icon icon-collapse" data-lottie-src="img/sidebar-close.json" data-tint="true"></span>
+        <!-- <span class="lottie-icon icon-expand" data-lottie-src="img/sidebar-open.json" data-tint="true" data-bs-toggle="tooltip" data-bs-title="Show sidebar"></span> -->
+      </button>
+      <div class="flex-shrink-0" style="margin-top: -2px;">
+        <svg width="59" height="15" viewBox="0 0 59 15" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M16.9788 12.3157C16.3037 11.6418 15.6486 10.9301 14.9735 10.2562C15.3088 9.64963 15.582 9.06798 15.6676 8.37036C15.9608 5.97417 14.6098 4.07556 12.4267 3.23045C11.4553 2.85407 10.3995 2.88933 9.37813 2.88549C8.8908 2.88356 8.39639 2.86112 7.91098 2.90857C6.25161 3.0708 4.66375 3.88192 3.74209 5.3086C1.9607 8.06639 3.75103 11.4257 6.77727 12.0951C7.89732 12.3432 9.16562 12.3157 10.1995 12.2586C11.0414 13.1037 12.2972 14.3717 12.9341 15.0549C11.8163 15.0549 10.8582 15.0549 9.82522 15.0549C7.76604 15.0786 5.64291 15.1299 3.78935 14.0771C0.913204 12.4427 -0.608858 9.134 0.229139 5.87991C0.522949 4.73857 1.19679 3.6389 1.98753 2.77776C3.22153 1.43316 4.97098 0.463017 6.76833 0.152033C7.63763 0.0019911 8.49926 0.00776196 9.37813 0.00776196C9.90887 0.00776196 10.4454 -0.0172443 10.9749 0.0225104C12.7563 0.15588 14.4745 0.828504 15.8713 1.94997C18.2761 3.88128 19.3574 7.10654 18.3118 10.0555C18.0385 10.8261 17.6201 11.7835 16.9788 12.3157ZM14.2023 15.0549C12.2396 13.1166 9.93205 10.9481 7.93908 8.9474C9.13363 8.9474 11.6566 8.94727 12.6847 8.94727C14.2023 10.5567 16.9788 13.4179 18.4909 15.0549C16.7663 15.0549 15.8402 15.0549 14.2023 15.0549Z" fill-rule="evenodd" clip-rule="evenodd" fill="white"/>
+          <path d="M29.9758 0C32.9677 4.076 38.0391 11.0785 41.0316 15.0638H37.3106C35.3968 12.4094 32.0676 7.57576 30.0397 4.96016C27.7176 8.19351 25.1954 11.8152 22.9286 15.0543C21.9352 15.0543 20.0725 15.0415 19.0776 15.0415C22.1624 10.9088 26.7278 4.65382 29.9758 0Z" fill="white"/>
+          <path d="M58.457 0.0224354C57.9171 0.801268 56.9274 2.24586 56.466 2.85379C53.2207 2.85379 49.9753 2.83549 46.73 2.84945C45.5099 2.85467 43.0476 2.623 43.0951 4.49396C43.0951 5.96143 45.4807 5.91682 46.6 5.90246C48.6791 5.88011 50.761 5.8897 52.8402 5.90223C53.6638 5.90745 54.4938 5.88852 55.3077 6.03992C56.7052 6.29965 58.0618 7.24263 58.6221 8.57651C58.8002 9.00003 58.9043 9.45098 58.9309 9.9104C58.964 10.4755 58.9172 11.0478 58.7684 11.594C58.6533 12.0176 58.4597 12.4326 58.2185 12.7968C57.4761 13.9153 56.3613 14.7897 55.0437 15.0638C51.4123 15.0638 45.9783 15.0638 42.4035 15.0638C41.9003 14.4087 40.8886 13.0607 40.4145 12.4357C44.198 12.4357 47.8866 12.4463 51.6702 12.4357C52.9592 12.4324 55.136 12.6134 55.7022 11.0576C55.7842 10.8319 55.8167 10.6074 55.8069 10.3672C55.738 8.67068 52.9949 8.7651 51.6702 8.76318C50.2618 8.76202 48.8534 8.76773 47.445 8.77228C44.8137 8.78074 41.2204 9.03529 40.0342 6.02753C39.5258 4.73697 39.8198 3.37017 40.5704 2.25952C42.4094 -0.455881 45.9942 0.0453011 48.8101 0.0231133C52.0255 -0.00252942 55.2415 0.0224354 58.457 0.0224354Z" fill-rule="evenodd" clip-rule="evenodd" fill="white"/>
+        </svg>
+      </div>
+    </div>
+    <div class="app-sidebar flex-grow-1 z-dialog" id="sidebar" aria-labelledby="sidebarLabel" >
+      <nav class="nav flex-column text-nowrap h-100" style="--bs-nav-link-justify: flex-start" aria-label="Main">
+        <a class="nav-link" href="#" data-lottie-trigger="hover">
+          <span class="lottie-icon icon-collapse" data-lottie-src="img/bar-chart.json" data-tint="true"></span> Dashboard
+        </a>
+        <a class="nav-link" href="#"  data-lottie-trigger="hover">
+          <span class="lottie-icon icon-collapse" data-lottie-src="img/activity.json" data-tint="true"></span> Monitoring
+        </a>
+        <a class="nav-link active" href="#" aria-current="page"  data-lottie-trigger="hover">
+          <span class="lottie-icon icon-collapse" data-lottie-src="img/grid.json" data-tint="true"></span> Assets <i class="bi bi-chevron-right ms-auto fs-xs" aria-hidden="true"></i>
+        </a>
+        <a class="nav-link" href="#"  data-lottie-trigger="hover">
+          <span class="lottie-icon icon-collapse" data-lottie-src="img/user-bounce.json" data-tint="true"></span> Identities</a>
+        <a class="nav-link" href="#"  data-lottie-trigger="hover">
+          <span class="lottie-icon icon-collapse" data-lottie-src="img/group-bounce.json" data-tint="true"></span> Roles
+        </a>
+        <a class="nav-link" href="#"  data-lottie-trigger="hover">
+          <span class="lottie-icon icon-collapse" data-lottie-src="img/lock-shake.json" data-tint="true"></span> Vault
+        </a>
+        <a class="nav-link" href="#"  data-lottie-trigger="hover">
+          <span class="lottie-icon icon-collapse" data-lottie-src="img/scale.json" data-tint="true"></span> Policies
+        </a>
+        <a class="nav-link" href="#"  data-lottie-trigger="hover">
+          <span class="lottie-icon icon-collapse" data-lottie-src="img/network-connection.json" data-tint="true"></span> Integrations
+        </a>
+        <a class="nav-link" href="#"  data-lottie-trigger="hover">
+          <span class="lottie-icon icon-collapse" data-lottie-src="img/key.json" data-tint="true"></span> API Keys
+        </a>
+        <a class="nav-link" href="#"  data-lottie-trigger="hover">
+          <span class="lottie-icon icon-collapse" data-lottie-src="img/globe-bounce.json" data-tint="true"></span> Networks
+        </a>
+        <a class="nav-link mt-auto border-0 border-top border-white border-opacity-10" href="#"  data-lottie-trigger="hover" style="padding-top: 1rem; padding-bottom: 1rem">
+          <span class="lottie-icon icon-collapse" data-lottie-src="img/gear.json" data-tint="true"></span> Configurations
+        </a>
+      </nav>
+    </div>
+  </div>
+
+  <!-- ============ Main card ============ -->
+  <div class="d-flex flex-grow-1 overflow-hidden p-5 ps-0 z-1">
+    <main class="d-flex flex-column flex-grow-1 overflow-hidden rounded-5">
+
+      <!-- Top bar -->
+      <header class="d-flex align-items-center gap-2 px-5 py-2 mb-3 border-bottom border-subtle">
+
+        <nav aria-label="breadcrumb">
+          <ol class="breadcrumb fs-sm">
+            <li class="breadcrumb-item">
+              <a class="breadcrumb-link px-2 py-0 rounded-5" href="#">Assets</a>
+            </li>
+            <li><i class="bi bi-chevron-right" aria-hidden="true" style="font-size: 0.65rem;"></i></li>
+            <li class="breadcrumb-item active" aria-current="page" id="crumbApplications">
+              <a class="breadcrumb-link px-2 py-0 rounded-5 fw-medium active" href="#">Applications</a>
+            </li>
+            <!-- Only shown in advanced mode -->
+            <li class="d-none" data-advanced-only><i class="bi bi-chevron-right" aria-hidden="true" style="font-size: 0.65rem;"></i></li>
+            <li class="breadcrumb-item active d-none" aria-current="page" data-advanced-only>
+              <a class="breadcrumb-link px-2 py-0 rounded-5 fw-medium active" href="#">New</a>
+            </li>
+          </ol>
+        </nav>
+
+        <div class="d-flex align-items-center ms-auto">
+          <button type="button" class="btn-text theme-secondary btn-icon rounded-circle" aria-label="Search" data-lottie-trigger="hover" data-bs-toggle="tooltip" data-bs-placement="bottom"data-bs-trigger="hover" data-bs-title="Search">
+            <span class="lottie-icon" data-lottie-src="img/search.json" data-tint="true" style="--lottie-size: 1.2rem;"></span>
+          </button>
+          <button type="button" class="btn-text theme-secondary btn-icon rounded-circle" aria-label="Documentation" data-lottie-trigger="hover" data-bs-toggle="tooltip" data-bs-placement="bottom" data-bs-trigger="hover" data-bs-title="Documentation">
+            <span class="lottie-icon" data-lottie-src="img/library.json" data-tint="true" style="--lottie-size: 1.2rem;"></span>
+          </button>
+          <button type="button" class="btn-text theme-secondary btn-icon rounded-circle position-relative" aria-label="Notifications" data-lottie-trigger="hover" data-bs-toggle="tooltip" data-bs-placement="bottom" data-bs-trigger="hover" data-bs-title="Notifications">
+            <span class="lottie-icon" data-lottie-src="img/bell.json" data-tint="true" style="--lottie-size: 1.5rem;"></span>
+            <span class="notifications-icon-badge position-absolute translate-middle badge rounded-pill theme-danger">4</span>
+          </button>
+
+          <!-- Theme switcher (light / dark, auto by default) -->
+          <!-- <button type="button" class="btn-text theme-secondary btn-icon" id="themeToggle" aria-label="Toggle theme">
+            <i class="bi" id="themeIcon" aria-hidden="true"></i>
+          </button> -->
+
+          <span class="avatar avatar-sm ms-3 fs-md fw-light" role="img" aria-label="Signed in as S">S</span>
+        </div>
+      </header>
+
+      <!-- ============ Default content (table view) ============ -->
+      <div id="defaultView" class="d-flex flex-column flex-grow-1 overflow-hidden">
+
+        <!-- Table actions -->
+        <div class="table-actions d-flex align-items-center justify-content-between gap-2 p-5">
+          <label class="form-control form-control-sm form-adorn rounded-pill border-subtle bg-inherit w-auto shadow-none">
+            <span class="form-adorn-icon" aria-hidden="true"><i class="bi bi-search"></i></span>
+            <input type="search" class="form-ghost" id="appSearch" placeholder="Search" aria-label="Search applications">
+          </label>
+
+          <div class="d-flex gap-2">
+            <button type="button" class="btn-outline theme-secondary btn-sm rounded-pill border-subtle"><i class="bi bi-filter fg-primary" aria-hidden="true"></i> Filter</button>
+            <button type="button" class="btn-outline theme-secondary btn-sm rounded-pill border-subtle"><i class="bi bi-layout-three-columns fg-primary" aria-hidden="true"></i> Edit columns</button>
+            <button type="button" class="btn-outline theme-secondary btn-sm rounded-pill border-subtle"><i class="bi bi-layers fg-primary" aria-hidden="true"></i> Group by</button>
+            <button type="button" class="btn-solid theme-primary btn-sm rounded-pill" data-bs-toggle="dialog" data-bs-target="#createDialog">Create</button>
+          </div>
+        </div>
+
+        <!-- Table -->
+        <div class="flex-grow-1 overflow-hidden px-5">
+          <div id="scrollHint" class="d-none align-items-center gap-2 pb-2 fg-3 small" role="status">
+            <i class="bi bi-arrow-left-right" aria-hidden="true"></i> Scroll sideways to see more columns
+          </div>
+
+          <div class="table-responsive h-100 overflow-auto" id="tableScroller">
+            <table class="table table-hover align-middle mb-0 small">
+              <thead>
+                <tr>
+                  <th scope="col" class="position-sticky top-0 z-sticky fw-medium text-nowrap border-0 rounded-start-6">Visibility</th>
+                  <th scope="col" class="position-sticky top-0 z-sticky fw-medium text-nowrap border-0">Name</th>
+                  <th scope="col" class="position-sticky top-0 z-sticky fw-medium text-nowrap border-0">Type</th>
+                  <th scope="col" class="position-sticky top-0 z-sticky fw-medium text-nowrap border-0">Identities</th>
+                  <th scope="col" class="position-sticky top-0 z-sticky fw-medium text-nowrap border-0">Site</th>
+                  <th scope="col" class="position-sticky top-0 z-sticky fw-medium text-nowrap border-0">IP Address</th>
+                  <th scope="col" class="position-sticky top-0 z-sticky fw-medium border-0 rounded-end-6"><span class="visually-hidden">Actions</span></th>
+                </tr>
+              </thead>
+              <tbody id="appRows"></tbody>
+            </table>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- ============ Advanced mode: swapped in for the default content (see app.js) ============ -->
+      <section id="advancedView" class="d-none flex-column flex-grow-1 overflow-hidden" aria-labelledby="advancedViewTitle">
+        <h2 class="visually-hidden" id="advancedViewTitle" tabindex="-1">Create application, advanced mode</h2>
+
+        <div class="d-flex justify-content-end gap-2 p-5">
+          <button type="button" class="btn-outline theme-secondary btn-sm rounded-pill border-subtle" id="advancedCancel">Cancel</button>
+          <button type="submit" class="btn-solid theme-primary btn-sm rounded-pill" form="advancedForm">Create</button>
+        </div>
+
+        <div class="flex-grow-1 overflow-y-auto px-5 pb-5" id="advancedScroller">
+          <form id="advancedForm" class="row g-3">
+
+            <!-- 1 · Name and Description -->
+            <div class="col-12 lg:col-6">
+              <div class="card h-100">
+                <div class="card-header bg-custom-light flex-row align-items-center gap-3 py-4">
+                  <span class="avatar avatar-xs theme-primary fs-sm" aria-hidden="true">1</span>
+                  <h3 class="mb-0 fs-sm fw-medium">Name and Description</h3>
+                </div>
+                <div class="card-body p-5">
+                  <div class="form-field">
+                    <label for="advName" class="form-label fs-sm fw-medium">Name<span class="fg-danger" aria-hidden="true">*</span></label>
+                    <input type="text" class="form-control fs-sm rounded-pill px-4" id="advName" name="name" required>
+                  </div>
+                  <div class="form-field">
+                    <label for="advDescription" class="form-label fs-sm fw-medium">Description</label>
+                    <textarea class="form-control fs-sm rounded-5 px-4" id="advDescription" name="description" rows="1"></textarea>
+                  </div>
+                  <div class="form-field d-flex align-items-center gap-2 fs-sm">
+                    <input type="checkbox" class="check check-sm" id="advShowDescription" name="showDescription">
+                    <label for="advShowDescription">Display the description to end users</label>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- 2 · Provider and Protocol -->
+            <div class="col-12 lg:col-6">
+              <div class="card h-100">
+                <div class="card-header bg-custom-light flex-row align-items-center gap-3 py-4">
+                  <span class="avatar avatar-xs theme-primary fs-sm" aria-hidden="true">2</span>
+                  <h3 class="mb-0 fs-sm fw-medium">Provider and Protocol</h3>
+                </div>
+                <div class="card-body p-5">
+                  <div class="row g-3">
+                    <div class="col-12 sm:col-6">
+                      <div class="form-field">
+                        <label for="advProvider" class="form-label fs-sm fw-medium">Provider</label>
+                        <select class="form-control fs-sm rounded-pill px-4" id="advProvider" name="provider">
+                          <option>AWS</option>
+                          <option>Azure</option>
+                          <option>Google Cloud</option>
+                          <option>On-premises</option>
+                        </select>
+                      </div>
+                    </div>
+                    <div class="col-12 sm:col-6">
+                      <div class="form-field">
+                        <label for="advProtocol" class="form-label fs-sm fw-medium">Protocol</label>
+                        <select class="form-control fs-sm rounded-pill px-4" id="advProtocol" name="protocol">
+                          <option>HTTP/HTTPS</option>
+                          <option>SSH</option>
+                          <option>RDP</option>
+                          <option>TCP</option>
+                        </select>
+                      </div>
+                    </div>
+                    <div class="col-12 sm:col-6">
+                      <div class="form-field">
+                        <label for="advPort" class="form-label fs-sm fw-medium">Port<span class="fg-danger" aria-hidden="true">*</span></label>
+                        <input type="text" class="form-control fs-sm rounded-pill px-4" id="advPort" name="port" value="443" inputmode="numeric" required>
+                      </div>
+                    </div>
+                    <div class="col-12 sm:col-6">
+                      <div class="form-field">
+                        <label for="advTcp" class="form-label fs-sm fw-medium">TCP</label>
+                        <input type="text" class="form-control fs-sm rounded-pill px-4" id="advTcp" name="tcp" value="80" inputmode="numeric">
+                      </div>
+                    </div>
+                  </div>
+                  <div class="form-field d-flex align-items-center gap-2 fs-sm">
+                    <input type="checkbox" class="check check-sm" id="advInsecure" name="insecureHttps">
+                    <label for="advInsecure">Allow insecure HTTPS</label>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- 3 · Application Parameters -->
+            <div class="col-12">
+              <div class="card">
+                <div class="card-header bg-custom-light flex-row align-items-center gap-3 py-4">
+                  <span class="avatar avatar-xs theme-primary fs-sm" aria-hidden="true">3</span>
+                  <h3 class="mb-0 fs-sm fw-medium">Application Parameters</h3>
+                </div>
+                <div class="card-body p-5">
+                  <div class="row g-3">
+                    <div class="col-12 md:col-6 lg:col">
+                      <div class="form-field">
+                        <label for="advInternal" class="form-label fs-sm fw-medium">Internal address / URL<span class="fg-danger" aria-hidden="true">*</span></label>
+                        <select class="form-control fs-sm rounded-pill px-4" id="advInternal" name="internalAddress" required>
+                          <option>172.31.41.250</option>
+                          <option>172.31.41.251</option>
+                        </select>
+                      </div>
+                    </div>
+                    <div class="col-12 md:col-6 lg:col">
+                      <div class="form-field">
+                        <label for="advSite" class="form-label fs-sm fw-medium">Site</label>
+                        <select class="form-control fs-sm rounded-pill px-4" id="advSite" name="site">
+                          <option>Default</option>
+                          <option>Multiple locations</option>
+                        </select>
+                      </div>
+                    </div>
+                    <div class="col-12 md:col-6 lg:col">
+                      <div class="form-field">
+                        <label for="advExternal" class="form-label fs-sm fw-medium">External URL</label>
+                        <input type="text" class="form-control fs-sm rounded-pill px-4" id="advExternal" name="externalUrl" value="vendor-server">
+                      </div>
+                    </div>
+                    <div class="col-12 md:col-6 lg:col">
+                      <div class="form-field">
+                        <label for="advDomain" class="form-label fs-sm fw-medium">Domain</label>
+                        <select class="form-control fs-sm rounded-pill px-4" id="advDomain" name="domain">
+                          <option>example.address.com</option>
+                          <option>example.internal.com</option>
+                        </select>
+                      </div>
+                    </div>
+                    <div class="col-12 lg:col-auto">
+                      <div class="form-field">
+                        <span class="form-label fs-sm fw-medium d-block">Icon</span>
+                        <button type="button" class="btn-outline theme-secondary btn-icon rounded-circle border-subtle" aria-label="Add icon"><i class="bi bi-plus-lg" aria-hidden="true"></i></button>
+                      </div>
+                    </div>
+                  </div>
+
+                  <fieldset class="form-field">
+                    <legend class="form-label fs-sm fw-medium">Choose connection method</legend>
+                    <div class="d-flex flex-wrap align-items-center column-gap-5 row-gap-3 fs-sm">
+                      <div class="d-flex align-items-center gap-2">
+                        <input type="checkbox" class="check check-sm" id="advWebAccess" name="webAccess" checked>
+                        <label for="advWebAccess">Allow web access</label>
+                      </div>
+                      <div class="d-flex align-items-center gap-2">
+                        <input type="checkbox" class="check check-sm" id="advNativeAccess" name="nativeAccess">
+                        <label for="advNativeAccess">Allow native access</label>
+                      </div>
+                    </div>
+                  </fieldset>
+                </div>
+              </div>
+            </div>
+
+            <!-- 4 · Authentication Method -->
+            <div class="col-12 lg:col-6">
+              <div class="card h-100">
+                <div class="card-header bg-custom-light flex-row align-items-center gap-3 py-4">
+                  <span class="avatar avatar-xs theme-primary fs-sm" aria-hidden="true">4</span>
+                  <h3 class="mb-0 fs-sm fw-medium">Authentication Method</h3>
+                </div>
+                <div class="card-body p-5">
+                  <div class="form-field">
+                    <span class="form-label fs-sm fw-medium d-block" id="advSignInLabel">Sign-in settings</span>
+                    <div class="nav nav-pills d-flex fs-sm" role="group" aria-labelledby="advSignInLabel" data-segmented
+                         style="--bs-nav-pills-link-active-bg: var(--bs-bg-body); --bs-nav-pills-link-active-color: var(--bs-fg-body)">
+                      <button type="button" class="nav-link flex-fill active" aria-pressed="true">None</button>
+                      <button type="button" class="nav-link flex-fill" aria-pressed="false">Basic</button>
+                      <button type="button" class="nav-link flex-fill" aria-pressed="false">Windows</button>
+                      <button type="button" class="nav-link flex-fill" aria-pressed="false">Forms</button>
+                      <button type="button" class="nav-link flex-fill" aria-pressed="false">SamlSP</button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- 5 · Identities -->
+            <div class="col-12 lg:col-6">
+              <div class="card h-100">
+                <div class="card-header bg-custom-light flex-row align-items-center gap-3 py-4">
+                  <span class="avatar avatar-xs theme-primary fs-sm" aria-hidden="true">5</span>
+                  <h3 class="mb-0 fs-sm fw-medium">Identities</h3>
+                </div>
+                <div class="card-body p-5">
+                  <div class="form-field">
+                    <label for="advIdentities" class="form-label fs-sm fw-medium">Choose who can access<span class="fg-danger" aria-hidden="true">*</span></label>
+                    <label class="form-control form-adorn rounded-pill w-100">
+                      <span class="form-adorn-icon" aria-hidden="true"><i class="bi bi-search"></i></span>
+                      <input type="search" class="form-ghost fs-sm" id="advIdentities" name="identities" placeholder="Search users, groups or API keys">
+                    </label>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- 6 · Supervision and Auditing Roles -->
+            <div class="col-12">
+              <div class="card">
+                <div class="card-header bg-custom-light flex-row align-items-center gap-3 py-4">
+                  <span class="avatar avatar-xs theme-primary fs-sm" aria-hidden="true">6</span>
+                  <h3 class="mb-0 fs-sm fw-medium">Supervision and Auditing Roles</h3>
+                </div>
+                <div class="card-body p-5">
+                  <div class="form-field">
+                    <span class="form-label fs-sm fw-medium d-block" id="advRolesLabel">Selected identities will be applied in the entire applications which are assigned to this category</span>
+                    <div class="row">
+                      <div class="col-12 lg:col-6">
+                        <div class="nav nav-pills d-flex fs-sm" role="group" aria-labelledby="advRolesLabel" data-segmented
+                             style="--bs-nav-pills-link-active-bg: var(--bs-bg-body); --bs-nav-pills-link-active-color: var(--bs-fg-body)">
+                          <button type="button" class="nav-link flex-fill text-nowrap active" aria-pressed="true">Approver</button>
+                          <button type="button" class="nav-link flex-fill text-nowrap" aria-pressed="false">Active Supervisor</button>
+                          <button type="button" class="nav-link flex-fill text-nowrap" aria-pressed="false">Observer Supervisor</button>
+                          <button type="button" class="nav-link flex-fill text-nowrap" aria-pressed="false">Auditor</button>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="form-field d-flex align-items-center gap-2 fs-sm">
+                    <input type="checkbox" class="check check-sm" id="advSameAsRoles" name="sameAsRoles" checked>
+                    <label for="advSameAsRoles">Same as defined in Roles</label>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- 7 · Rules -->
+            <div class="col-12">
+              <div class="card">
+                <div class="card-header bg-custom-light flex-row align-items-center gap-3 py-4">
+                  <span class="avatar avatar-xs theme-primary fs-sm" aria-hidden="true">7</span>
+                  <h3 class="mb-0 fs-sm fw-medium">Rules</h3>
+                </div>
+                <div class="card-body p-5">
+                  <span class="form-label fs-sm fw-medium d-block">Rules will be run in order</span>
+                  <div class="table-responsive">
+                    <table class="table align-middle mb-0 small">
+                      <thead>
+                        <tr>
+                          <th scope="col" class="fw-medium text-nowrap border-0 rounded-start-6">Enabled</th>
+                          <th scope="col" class="fw-medium text-nowrap border-0">Order</th>
+                          <th scope="col" class="fw-medium text-nowrap border-0">Identities</th>
+                          <th scope="col" class="fw-medium text-nowrap border-0">Supervision Roles</th>
+                          <th scope="col" class="fw-medium text-nowrap border-0">Conditions</th>
+                          <th scope="col" class="fw-medium text-nowrap border-0">Actions</th>
+                          <th scope="col" class="border-0 rounded-end-6"><span class="visually-hidden">Row actions</span></th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        <tr>
+                          <td>
+                            <div class="switch switch-sm">
+                              <input type="checkbox" role="switch" switch checked aria-label="Rule 1 enabled">
+                            </div>
+                          </td>
+                          <td>1</td>
+                          <td class="text-nowrap">Identities assigned this category</td>
+                          <td class="text-nowrap">Observer Supervisor</td>
+                          <td class="text-nowrap">Default profile</td>
+                          <td class="text-nowrap">Default profile</td>
+                          <td class="text-end">
+                            <button type="button" class="btn-text theme-secondary btn-icon btn-sm" aria-label="Rule actions"><i class="bi bi-three-dots-vertical" aria-hidden="true"></i></button>
+                          </td>
+                        </tr>
+                      </tbody>
+                    </table>
+                  </div>
+                  <button type="button" class="btn-outline theme-secondary btn-icon btn-sm rounded-circle border-subtle" aria-label="Add rule"><i class="bi bi-plus-lg" aria-hidden="true"></i></button>
+                </div>
+              </div>
+            </div>
+
+          </form>
+        </div>
+      </section>
+    </main>
+  </div>
+</div>
+
+<!-- Row template: edit the markup here, edit the data in app.js -->
+<template id="appRowTemplate">
+  <tr>
+    <td>
+      <div class="switch switch-sm">
+        <input type="checkbox" role="switch" switch data-field="visible" aria-label="Toggle visibility">
+      </div>
+    </td>
+    <td>
+      <div class="d-flex align-items-center gap-2 text-nowrap">
+        <span class="avatar avatar-xs avatar-subtle border border-opacity-40" style="--bs-avatar-border-radius: .375rem" data-field="avatar" aria-hidden="true">
+          <i class="bi fs-sm" data-field="icon"></i>
+        </span>
+        <span data-field="name"></span>
+      </div>
+    </td>
+    <td class="text-nowrap" data-field="type"></td>
+    <td class="text-nowrap" data-field="identities"></td>
+    <td class="text-nowrap" data-field="site"></td>
+    <td class="text-nowrap" data-field="ip"></td>
+    <td class="text-end">
+      <button type="button" class="btn-text btn-icon btn-sm" data-bs-toggle="menu" data-bs-container="body" data-bs-placement="bottom-end" aria-expanded="false" aria-label="Row actions">
+        <i class="bi bi-three-dots-vertical" aria-hidden="true"></i>
+      </button>
+      <div class="menu">
+        <button type="button" class="menu-item"><i class="bi bi-pencil menu-item-icon" aria-hidden="true"></i> Edit</button>
+        <button type="button" class="menu-item"><i class="bi bi-copy menu-item-icon" aria-hidden="true"></i> Duplicate</button>
+        <hr class="menu-divider">
+        <button type="button" class="menu-item theme-danger"><i class="bi bi-trash menu-item-icon" aria-hidden="true"></i> Delete</button>
+      </div>
+    </td>
+  </tr>
+</template>
+
+<!-- ============ Create dialog ============ -->
+<dialog class="dialog dialog-slide-up" id="createDialog" aria-labelledby="createDialogLabel" style="--bs-dialog-width: 30rem">
+
+  <!-- Banner: Lottie animation + title (the animation replays every time the dialog opens, see script below) -->
+  <div class="dialog-header p-4 border-0">
+    <div class="position-relative w-100 overflow-hidden rounded-5 bg-custom">
+      <div id="createDialogAnimation" aria-hidden="true"></div>
+      <div class="animate__animated animate__fadeIn dialog-banner-gradient position-absolute top-0 start-0 w-100 h-100"></div>
+      <h1 class="animate__animated animate__fadeInUp dialog-title position-absolute bottom-0 start-0 w-100 p-4 fs-md fw-medium fg-white" id="createDialogLabel">Create New Application</h1>
+    </div>
+  </div>
+
+  <div class="dialog-body p-5 pt-2">
+    <form id="createForm" class="d-flex flex-column gap-4">
+      <div class="form-field">
+        <label for="appName" class="form-label fs-md fw-medium">What is the application name?<span class="fg-danger" aria-hidden="true">*</span></label>
+        <input type="text" class="form-control fs-sm rounded-pill px-4" id="appName" name="name" required autofocus>
+      </div>
+
+      <div class="row g-4">
+        <div class="col-6">
+          <div class="form-field">
+            <label for="appType" class="form-label fs-md fw-medium">What type of asset?</label>
+            <select class="form-control fs-sm rounded-pill px-4" id="appType" name="type">
+              <option>RDP</option>
+              <option>SSH</option>
+              <option>HTTP</option>
+              <option>HTTPS</option>
+              <option>VNC</option>
+            </select>
+          </div>
+        </div>
+        <div class="col-6">
+          <div class="form-field">
+            <label for="appSite" class="form-label fs-md fw-medium">Which site?</label>
+            <select class="form-control fs-sm rounded-pill px-4" id="appSite" name="site">
+              <option>Default</option>
+              <option>Site name</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <div class="form-field">
+        <label for="appAddress" class="form-label fs-md fw-medium">What is the application address?<span class="fg-danger" aria-hidden="true">*</span></label>
+        <div class="d-flex align-items-center gap-2">
+          <input type="text" class="form-control fs-sm rounded-pill px-4" id="appAddress" name="address" placeholder="IP address / URL" required>
+          <span aria-hidden="true">:</span>
+          <input type="text" class="form-control fs-sm rounded-pill px-4 w-25" name="port" value="3389" inputmode="numeric" aria-label="Port">
+        </div>
+      </div>
+
+      <div class="form-field">
+        <label for="appAccess" class="form-label fs-md fw-medium">Who can access?<span class="fg-danger" aria-hidden="true">*</span></label>
+        <div class="combobox-control form-control fs-sm rounded-pill" data-bs-toggle="combobox" data-bs-multiple="true" data-bs-name="option[]">
+          <input id="appAccess" type="text" class="form-ghost" placeholder="Search users, groups or API keys">
+        </div>
+        <div class="menu">
+          <button class="menu-item d-flex align-items-center gap-3 py-2 text-start" type="button" data-bs-value="1" data-bs-label="Daniel Peretz">
+            <img src="img/users/1.jpg" alt="" class="avatar avatar-sm rounded-circle object-fit-cover flex-shrink-0">
+            <div class="d-flex flex-column lh-sm min-w-0">
+              <span class="fw-medium text-truncate">Daniel Peretz</span>
+              <span class="fg-secondary fs-xs text-truncate">daniel.peretz@example.com</span>
+            </div>
+          </button>
+          <button class="menu-item d-flex align-items-center gap-3 py-2 text-start" type="button" data-bs-value="2" data-bs-label="Michael Rose">
+            <img src="img/users/3.jpg" alt="" class="avatar avatar-sm rounded-circle object-fit-cover flex-shrink-0">
+            <div class="d-flex flex-column lh-sm min-w-0">
+              <span class="fw-medium text-truncate">Michael Rose</span>
+              <span class="fg-secondary fs-xs text-truncate">michael.rose@example.com</span>
+            </div>
+          </button>
+          <button class="menu-item d-flex align-items-center gap-3 py-2 text-start" type="button" data-bs-value="3" data-bs-label="Neta Hopkins">
+            <img src="img/users/4.jpg" alt="" class="avatar avatar-sm rounded-circle object-fit-cover flex-shrink-0">
+            <div class="d-flex flex-column lh-sm min-w-0">
+              <span class="fw-medium text-truncate">Neta Hopkins</span>
+              <span class="fg-secondary fs-xs text-truncate">neta.hopkins@example.com</span>
+            </div>
+          </button>
+          <button class="menu-item d-flex align-items-center gap-3 py-2 text-start" type="button" data-bs-value="4" data-bs-label="Jennifer Efrati">
+            <img src="img/users/2.jpg" alt="" class="avatar avatar-sm rounded-circle object-fit-cover flex-shrink-0">
+            <div class="d-flex flex-column lh-sm min-w-0">
+              <span class="fw-medium text-truncate">Jennifer Efrati</span>
+              <span class="fg-secondary fs-xs text-truncate">jennifer.efrati@example.com</span>
+            </div>
+          </button>
+        </div>
+      </div>
+
+      <div class="d-flex align-items-center justify-content-between gap-3 fs-sm py-3">
+        <div class="form-field d-flex align-items-center gap-2">
+          <input type="checkbox" class="check check-sm" id="highRisk" name="highRisk">
+          <label for="highRisk">Define as high risk</label>
+          <i class="bi bi-question-circle fg-3" role="img" tabindex="0" data-bs-toggle="tooltip" data-bs-title="Enforces stricter sign-in rules, such as MFA or managed-device access." aria-label="Marks this application as high risk"></i>
+        </div>
+        <a href="#" id="advancedModeLink">Switch to advanced mode</a>
+      </div>
+    </form>
+  </div>
+
+  <div class="dialog-footer justify-content-between p-5 ps-3">
+    <button type="button" class="btn-text theme-secondary rounded-pill" data-bs-dismiss="dialog">Cancel</button>
+    <button type="submit" class="btn-solid theme-primary rounded-pill px-4" form="createForm">Create</button>
+  </div>
+</dialog>
+
+<!-- ============ Toast: shown after a new application is created (bottom-center) ============ -->
+<div class="toast-container position-fixed bottom-0 start-50 translate-middle-x p-5">
+  <div class="toast animate__animated animate__slideInUp" id="createdToast" role="status" aria-live="polite" aria-atomic="true" style="--bs-toast-max-width: 30rem">
+    <div class="d-flex flex-column gap-3 p-5">
+      <div class="d-flex align-items-center gap-3">
+        <i class="bi bi-check-circle-fill fs-lg fg-primary" aria-hidden="true"></i>
+        <p class="flex-grow-1 mb-0 fs-md fw-semibold">You've created “<span data-toast-app-name>Slack</span>” application</p>
+        <button type="button" class="btn-close rounded-circle" data-bs-dismiss="toast" aria-label="Close"></button>
+      </div>
+      <div class="d-flex align-items-center gap-3 ps-9 fs-sm">
+        <a href="#">View application</a>
+        <span class="fg-3" aria-hidden="true">•</span>
+        <a href="#">Edit</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  /* Create dialog: play the banner animation once, from the start, every time the dialog opens */
+  document.addEventListener('DOMContentLoaded', () => {
+    const dialog = document.getElementById('createDialog')
+    const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)')
+    let loaded = false
+    let playWhenLoaded = false
+
+    const animation = lottie.loadAnimation({
+      container: document.getElementById('createDialogAnimation'),
+      renderer: 'svg',
+      loop: false,
+      autoplay: false,
+      path: 'img/modal-intro.json',
+      rendererSettings: { preserveAspectRatio: 'xMidYMid slice' } // fill the banner at any width
+    })
+
+    const play = () => {
+      if (reduceMotion.matches) animation.goToAndStop(animation.totalFrames - 1, true) // show the end state, no motion
+      else animation.goToAndPlay(0, true)
+    }
+
+    animation.addEventListener('DOMLoaded', () => {
+      loaded = true
+      if (playWhenLoaded) play()
+    })
+
+    dialog.addEventListener('show.bs.dialog', () => {
+      if (loaded) play()
+      else playWhenLoaded = true
+    })
+  })
+</script>
+
+<script>
+  // For multiple user selection only (under "Who can access?")
+  // Show the user name only instead of name+email in the chips of the combobox
+  document.addEventListener('DOMContentLoaded', () => {
+    const input = document.querySelector('#appAccess');
+    const control = input?.closest('.combobox-control');
+
+    if (!control) return;
+
+    const menu = control.parentElement.querySelector('.menu');
+    if (!menu) return;
+
+    function updateChips() {
+      control.querySelectorAll('.chip').forEach(chip => {
+        const label = chip.querySelector(':scope > span');
+        if (!label) return;
+
+        const email = label.textContent.match(
+          /[\w.+-]+@[\w.-]+\.[a-z]{2,}/i
+        )?.[0];
+
+        if (!email) return;
+
+        const option = [...menu.querySelectorAll('.menu-item')]
+          .find(item => item.textContent.includes(email));
+
+        const name = option
+          ?.querySelector('.fw-medium')
+          ?.textContent.trim();
+
+        if (!name) return;
+
+        label.textContent = name;
+        chip.setAttribute('aria-label', name);
+
+        chip.querySelector('.chip-dismiss')
+          ?.setAttribute('aria-label', `Remove ${name}`);
+      });
+    }
+
+    const observer = new MutationObserver(updateChips);
+
+    observer.observe(control, {
+      childList: true,
+      subtree: true,
+      characterData: true
+    });
+
+    updateChips();
+  });
+</script>
+
+<!-- Bootstrap JS bundle (includes Floating UI + Vanilla Calendar Pro) -->
+<script src="js/bootstrap.bundle.min.js"></script>
+<!-- The bundle is an ES module and sets no global, so expose it for app.js (window.bootstrap.Dialog / .Toast) -->
+<script type="module">
+  import * as bootstrap from 'https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/js/bootstrap.bundle.min.js'
+  window.bootstrap = bootstrap
+</script>
+</body>
+</html>
