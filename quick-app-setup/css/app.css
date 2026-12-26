@@ -203,6 +203,11 @@ nav .nav-link:not(.active):hover {
 }
 
 /* Create dialog banner: fades the animation into the title (transparent to dark, bottom to top) */
+.dialog:not(.dialog-instant)::backdrop {
+  /* background-color: color-mix(in srgb, var(--bg-custom) 50%, transparent); */
+  backdrop-filter: blur(0);
+}
+
 .dialog-banner-gradient {
   background-image: linear-gradient(transparent 20%, var(--bg-custom));
   pointer-events: none;
