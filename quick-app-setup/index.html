@@ -267,45 +267,41 @@
                   <h3 class="mb-0 fs-sm fw-medium">Application Parameters</h3>
                 </div>
                 <div class="card-body p-5">
-                  <div class="row g-3">
-                    <div class="col-12 md:col-6 lg:col">
-                      <div class="form-field">
-                        <label for="advInternal" class="form-label fs-sm fw-medium">Internal address / URL<span class="fg-danger" aria-hidden="true">*</span></label>
-                        <select class="form-control fs-sm rounded-pill px-4" id="advInternal" name="internalAddress" required>
-                          <option>172.31.41.250</option>
-                          <option>172.31.41.251</option>
-                        </select>
-                      </div>
+                  <div class="d-flex flex-wrap align-items-end gap-3">
+                    <div class="form-field flex-grow-1" style="min-width: 12rem; flex-basis: 0;">
+                      <label for="advInternal" class="form-label fs-sm fw-medium">Internal address / URL<span class="fg-danger" aria-hidden="true">*</span></label>
+                      <select class="form-control fs-sm rounded-pill px-4" id="advInternal" name="internalAddress" required>
+                        <option>172.31.41.250</option>
+                        <option>172.31.41.251</option>
+                      </select>
                     </div>
-                    <div class="col-12 md:col-6 lg:col">
-                      <div class="form-field">
-                        <label for="advSite" class="form-label fs-sm fw-medium">Site</label>
-                        <select class="form-control fs-sm rounded-pill px-4" id="advSite" name="site">
-                          <option>Default</option>
-                          <option>Multiple locations</option>
-                        </select>
-                      </div>
+
+                    <div class="form-field flex-grow-1" style="min-width: 10rem; flex-basis: 0;">
+                      <label for="advSite" class="form-label fs-sm fw-medium">Site</label>
+                      <select class="form-control fs-sm rounded-pill px-4" id="advSite" name="site">
+                        <option>Default</option>
+                        <option>Multiple locations</option>
+                      </select>
                     </div>
-                    <div class="col-12 md:col-6 lg:col">
-                      <div class="form-field">
-                        <label for="advExternal" class="form-label fs-sm fw-medium">External URL</label>
-                        <input type="text" class="form-control fs-sm rounded-pill px-4" id="advExternal" name="externalUrl" value="vendor-server">
-                      </div>
+
+                    <div class="form-field flex-grow-1" style="min-width: 10rem; flex-basis: 0;">
+                      <label for="advExternal" class="form-label fs-sm fw-medium">External URL</label>
+                      <input type="text" class="form-control fs-sm rounded-pill px-4" id="advExternal" name="externalUrl" value="vendor-server">
                     </div>
-                    <div class="col-12 md:col-6 lg:col">
-                      <div class="form-field">
-                        <label for="advDomain" class="form-label fs-sm fw-medium">Domain</label>
-                        <select class="form-control fs-sm rounded-pill px-4" id="advDomain" name="domain">
-                          <option>example.address.com</option>
-                          <option>example.internal.com</option>
-                        </select>
-                      </div>
+
+                    <div class="form-field flex-grow-1" style="min-width: 12rem; flex-basis: 0;">
+                      <label for="advDomain" class="form-label fs-sm fw-medium">Domain</label>
+                      <select class="form-control fs-sm rounded-pill px-4" id="advDomain" name="domain">
+                        <option>example.address.com</option>
+                        <option>example.internal.com</option>
+                      </select>
                     </div>
-                    <div class="col-12 lg:col-auto">
-                      <div class="form-field">
-                        <span class="form-label fs-sm fw-medium d-block">Icon</span>
-                        <button type="button" class="btn-outline theme-secondary btn-icon rounded-circle border-subtle" aria-label="Add icon"><i class="bi bi-plus-lg" aria-hidden="true"></i></button>
-                      </div>
+
+                    <div class="form-field flex-shrink-0">
+                      <span class="form-label fs-sm fw-medium d-block">Icon</span>
+                      <button type="button" class="btn-outline theme-secondary btn-icon rounded-circle border-subtle" aria-label="Add icon">
+                        <i class="bi bi-plus-lg" aria-hidden="true"></i>
+                      </button>
                     </div>
                   </div>
 
