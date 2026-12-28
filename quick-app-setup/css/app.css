@@ -229,3 +229,11 @@ nav .nav-link:not(.active):hover {
   --bs-rounded-size: var(--bs-radius-pill);
   border-radius: var(--bs-rounded-size);
 }
+
+.breadcrumb .breadcrumb-link {
+  cursor: default;
+}
+
+.breadcrumb .breadcrumb-link.active:hover {
+  background-color: transparent;
+}

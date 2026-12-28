@@ -180,7 +180,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const advancedView = document.getElementById('advancedView')
   const advancedForm = document.getElementById('advancedForm')
   const crumbApplications = document.getElementById('crumbApplications')
-  const crumbApplicationsLink = crumbApplications.querySelector('a')
+  const crumbApplicationsLink = crumbApplications.querySelector('span')
 
   // The header (and its breadcrumb) stays; only the content below it is swapped
   const showView = advanced => {
@@ -224,12 +224,25 @@ document.addEventListener('DOMContentLoaded', () => {
   })
 
   // Cancel: discard the advanced form and go back to the default content
-  document.getElementById('advancedCancel').addEventListener('click', () => {
-    advancedForm.reset()
-    document.querySelectorAll('[data-segmented]').forEach(group => group.querySelector('.nav-link').click())
-    showView(false)
-    document.querySelector('[data-bs-target="#createDialog"]').focus({ preventScroll: true })
-  })
+  // document.getElementById('advancedCancel').addEventListener('click', () => {
+  //   advancedForm.reset()
+  //   document.querySelectorAll('[data-segmented]').forEach(group => group.querySelector('.nav-link').click())
+  //   showView(false)
+  //   document.querySelector('[data-bs-target="#createDialog"]').focus({ preventScroll: true })
+  // })
+
+  document.querySelectorAll('.advanced-cancel').forEach(btn => {
+  btn.addEventListener('click', () => {
+    if (crumbApplications.contains(btn) && advancedView.classList.contains('d-none')) return;
+
+    advancedForm.reset();
+    document.querySelectorAll('[data-segmented]').forEach(group => group.querySelector('.nav-link').click());
+    showView(false);
+    document.querySelector('[data-bs-target="#createDialog"]').focus({ preventScroll: true });
+  });
+});
+
+
 
   // Create is not wired yet (UX flow only)
   advancedForm.addEventListener('submit', event => event.preventDefault())
